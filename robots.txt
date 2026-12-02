@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://bayqa.work/sitemap.xml

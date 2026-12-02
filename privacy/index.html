@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Privacy &amp; Data — BAYQA</title>
+<meta content="This page explains what data the website bayqa.work handles. In short: very little." name="description"/>
+<meta content="Privacy &amp; Data — BAYQA" property="og:title"/>
+<meta content="This page explains what data the website bayqa.work handles. In short: very little." property="og:description"/>
+<meta content="website" property="og:type"/>
+<meta content="https://bayqa.work/privacy/" property="og:url"/>
+<style>
+    :root {
+      --bg-dark: #111827;
+      --bg-dark-2: #0D1527;
+      --bg-light: #F1F5F9;
+      --bg-white: #FFFFFF;
+      --brand-600: #0369A1;
+      --brand-700: #075985;
+      --brand-400: #38BDF8;
+      --border-default: #E2E8F0;
+      --border-dark: rgba(255,255,255,0.08);
+      --text-primary-dark: #0F172A;
+      --text-primary-light: #FFFFFF;
+      --text-secondary-light: rgba(255,255,255,0.65);
+      --text-secondary-dark: #475569;
+      --status-complete: #16A34A;
+      --status-review: #2563EB;
+      --status-amber: #D97706;
+      --max-width: 1200px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg-white);
+      color: var(--text-primary-dark);
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(var(--max-width), calc(100% - 40px)); margin: 0 auto; }
+    .section { padding: 96px 0; }
+    .dark { background: var(--bg-dark); color: var(--text-primary-light); }
+    .light { background: var(--bg-light); }
+    .white { background: var(--bg-white); }
+
+    .nav {
+      position: fixed;
+      inset: 0 0 auto 0;
+      height: 64px;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      border-bottom: 1px solid var(--border-dark);
+      background: rgba(17,24,39,0.74);
+      backdrop-filter: blur(18px);
+    }
+    .nav-inner {
+      width: min(var(--max-width), calc(100% - 40px));
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .logo {
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      font-size: 22px;
+      color: #fff;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--brand-600);
+      color: #fff;
+      border-radius: 8px;
+      padding: 14px 28px;
+      font-size: 15px;
+      font-weight: 700;
+      border: 1px solid rgba(255,255,255,0.08);
+      transition: transform .18s ease, background .18s ease, border-color .18s ease;
+    }
+    .btn:hover { background: var(--brand-700); transform: translateY(-2px); }
+    .btn.small { padding: 10px 18px; font-size: 14px; border-radius: 6px; }
+    .btn.ghost { background: transparent; border-color: rgba(255,255,255,0.20); }
+    .btn.ghost:hover { background: rgba(255,255,255,0.05); border-color: rgba(255,255,255,0.50); }
+
+    .hero {
+      min-height: 100dvh;
+      display: flex;
+      align-items: center;
+      text-align: center;
+      background:
+        radial-gradient(circle at top center, rgba(3,105,161,.18), rgba(3,105,161,0) 42%),
+        var(--bg-dark);
+      padding: 128px 0 96px;
+    }
+    .hero-content { max-width: 780px; margin: 0 auto; }
+    .eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .12em;
+      color: var(--brand-400);
+      text-transform: uppercase;
+      margin-bottom: 22px;
+    }
+    h1 {
+      font-size: clamp(44px, 8vw, 80px);
+      line-height: 1.04;
+      letter-spacing: -0.05em;
+      margin: 0;
+      color: #fff;
+      font-weight: 800;
+    }
+    .hero p {
+      max-width: 620px;
+      margin: 26px auto 0;
+      color: rgba(255,255,255,.72);
+      font-size: 20px;
+      line-height: 1.55;
+    }
+    .hero-actions { margin-top: 40px; display: flex; flex-direction: column; align-items: center; gap: 16px; }
+    .scenario-link { color: rgba(255,255,255,.52); font-size: 14px; }
+    .scenario-link:hover { color: rgba(255,255,255,.86); }
+    .trust-strip {
+      margin: 58px auto 0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      max-width: 760px;
+    }
+    .dark-tag {
+      border: 1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.045);
+      color: rgba(255,255,255,.56);
+      border-radius: 999px;
+      padding: 7px 13px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .section-label {
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .12em;
+      color: var(--brand-600);
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+    .dark .section-label { color: var(--brand-400); }
+    .section-title {
+      font-size: clamp(32px, 4vw, 48px);
+      line-height: 1.1;
+      letter-spacing: -0.035em;
+      margin: 0;
+      font-weight: 800;
+    }
+    .section-copy {
+      font-size: 18px;
+      line-height: 1.65;
+      max-width: 680px;
+      color: var(--text-secondary-dark);
+      margin: 22px auto 0;
+    }
+    .dark .section-copy { color: rgba(255,255,255,.65); }
+    .center { text-align: center; }
+
+    .workflow-grid {
+      margin-top: 48px;
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      gap: 14px;
+      position: relative;
+    }
+    .workflow-card {
+      background: white;
+      border: 1px solid var(--border-default);
+      border-radius: 10px;
+      padding: 18px 14px;
+      min-height: 176px;
+      transition: border-color .18s ease, transform .18s ease;
+    }
+    .workflow-card:hover { border-color: #93C5FD; transform: translateY(-2px); }
+    .step-num { color: var(--brand-600); font-size: 11px; font-weight: 800; letter-spacing: .08em; }
+    .step-icon { font-size: 22px; color: #94A3B8; margin-top: 18px; }
+    .workflow-card h3 { margin: 16px 0 8px; font-size: 14px; }
+    .workflow-card p { margin: 0; color: var(--text-secondary-dark); font-size: 13px; line-height: 1.5; }
+    .claim-note {
+      max-width: 620px;
+      margin: 40px auto 0;
+      text-align: center;
+      color: #94A3B8;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      gap: 72px;
+      align-items: center;
+    }
+    .body-text { color: var(--text-secondary-dark); font-size: 17px; line-height: 1.72; }
+    .check-list { list-style: none; padding: 0; margin: 28px 0 0; display: grid; gap: 12px; }
+    .check-list li { font-size: 15px; font-weight: 600; color: var(--text-primary-dark); }
+    .check-list li::before { content: "✓"; color: var(--brand-600); margin-right: 10px; font-weight: 800; }
+
+    .ui-card {
+      background: var(--bg-dark-2);
+      border: 1px solid var(--border-dark);
+      border-radius: 16px;
+      padding: 22px;
+      color: #fff;
+    }
+    .ui-header { display: flex; justify-content: space-between; align-items: center; color: rgba(255,255,255,.55); font-size: 13px; border-bottom: 1px solid var(--border-dark); padding-bottom: 16px; }
+    .ui-task { margin-top: 18px; }
+    .ui-task h3 { margin: 0; font-size: 16px; }
+    .ui-meta { color: rgba(255,255,255,.42); font-size: 12px; margin-top: 8px; }
+    .chip-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 20px; }
+    .chip {
+      border-radius: 10px;
+      padding: 14px;
+      border: 1px solid rgba(22,163,74,.25);
+      background: rgba(22,163,74,.13);
+      color: #86EFAC;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .auth-card {
+      margin-top: 14px;
+      border-radius: 10px;
+      padding: 16px;
+      border: 1px solid rgba(37,99,235,.28);
+      background: rgba(37,99,235,.14);
+      color: #BFDBFE;
+    }
+    .auth-card strong { display: block; color: #60A5FA; margin-bottom: 7px; }
+    .thumbs { margin-top: 18px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .thumb { height: 46px; border-radius: 6px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.10); }
+    .closed { display: inline-flex; margin-top: 16px; padding: 7px 10px; border-radius: 999px; color: #86EFAC; background: rgba(22,163,74,.13); border: 1px solid rgba(22,163,74,.25); font-size: 12px; font-weight: 700; }
+
+    .scenario-tags { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 8px; }
+    .scenario-timeline {
+      margin-top: 46px;
+      display: grid;
+      grid-template-columns: repeat(6, minmax(160px, 1fr));
+      gap: 14px;
+    }
+    .story-card {
+      background: rgba(255,255,255,.03);
+      border: 1px solid rgba(255,255,255,.08);
+      border-radius: 12px;
+      padding: 20px;
+      min-height: 276px;
+      transition: border-color .18s ease, transform .18s ease;
+    }
+    .story-card:hover { border-color: rgba(255,255,255,.20); transform: translateY(-2px); }
+    .story-num { color: var(--brand-400); font-size: 11px; font-weight: 800; letter-spacing: .08em; }
+    .story-person { margin-top: 24px; font-size: 13px; font-weight: 800; color: #fff; }
+    .story-role { color: rgba(255,255,255,.45); font-size: 12px; margin-top: 4px; }
+    .story-action { margin-top: 18px; font-size: 15px; font-weight: 700; line-height: 1.35; color: #fff; }
+    .story-action span {
+      display: block;
+      margin-bottom: 7px;
+      color: rgba(255,255,255,.38);
+      font-size: 11px;
+      line-height: 1;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      font-weight: 800;
+    }
+    .story-record { border-top: 1px solid rgba(255,255,255,.08); margin-top: 18px; padding-top: 14px; color: rgba(255,255,255,.42); font-size: 12px; line-height: 1.5; }
+    .story-record strong { display: block; color: var(--brand-400); font-size: 13px; margin-top: 5px; }
+
+    .depot-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+    .stat-card {
+      background: white;
+      border: 1px solid var(--border-default);
+      border-radius: 12px;
+      padding: 28px 24px;
+    }
+    .stat-card strong { display: block; font-size: 48px; line-height: 1; letter-spacing: -0.04em; }
+    .stat-card span { display: block; margin-top: 9px; color: var(--text-secondary-dark); font-size: 14px; font-weight: 600; }
+    .zone-tags { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 8px; }
+    .zone-tag {
+      background: #fff;
+      border: 1px solid var(--border-default);
+      border-radius: 999px;
+      padding: 6px 12px;
+      color: var(--text-secondary-dark);
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .callout {
+      margin-top: 24px;
+      background: #EFF6FF;
+      border-left: 3px solid var(--brand-600);
+      border-radius: 0 8px 8px 0;
+      padding: 16px 20px;
+      font-size: 14px;
+      line-height: 1.6;
+      color: #1E40AF;
+    }
+
+    footer { padding: 72px 0 34px; }
+    .footer-top {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: start;
+    }
+    .footer-text { color: rgba(255,255,255,.52); line-height: 1.5; margin-top: 12px; }
+    .footer-cta { text-align: right; }
+    .claim-strip {
+      border-top: 1px solid var(--border-dark);
+      margin-top: 44px;
+      padding-top: 26px;
+      color: rgba(255,255,255,.30);
+      font-size: 12px;
+      line-height: 1.6;
+      max-width: 720px;
+    }
+    .footer-bottom {
+      border-top: 1px solid var(--border-dark);
+      margin-top: 24px;
+      padding-top: 22px;
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      color: rgba(255,255,255,.30);
+      font-size: 13px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 980px) {
+      .workflow-grid { grid-template-columns: repeat(2, 1fr); }
+      .two-col { grid-template-columns: 1fr; gap: 46px; }
+      .scenario-timeline { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 12px; }
+      .story-card { min-width: 250px; scroll-snap-align: start; }
+    }
+    @media (max-width: 640px) {
+      .container, .nav-inner { width: min(100% - 32px, var(--max-width)); }
+      .nav { height: 56px; }
+      .logo { font-size: 20px; }
+      .btn.small { padding: 8px 12px; font-size: 12px; }
+      .section { padding: 64px 0; }
+      .hero { min-height: 92dvh; padding: 92px 0 60px; }
+      .hero p { font-size: 17px; }
+      .hero .btn { width: 100%; }
+      .trust-strip { margin-top: 42px; }
+      .workflow-grid { grid-template-columns: 1fr; }
+      .workflow-card { min-height: auto; }
+      .section-copy { font-size: 16px; }
+      .chip-row { grid-template-columns: 1fr; }
+      .depot-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+      .stat-card { padding: 22px 16px; }
+      .stat-card strong { font-size: 36px; }
+      .footer-top { grid-template-columns: 1fr; gap: 32px; }
+      .footer-cta { text-align: left; }
+      .footer-cta .btn { width: 100%; }
+      .footer-bottom { flex-direction: column; }
+    }
+  
+    @font-face{}
+    .logo { display:inline-flex; align-items:center; gap:10px; text-decoration:none; }
+    .logo-mark { width:32px; height:32px; display:block; }
+    .menu { display:flex; gap:4px; margin-left:28px; }
+    .menu a { color:#F1F5F9; opacity:.7; font-size:14px; font-weight:500; text-decoration:none; padding:8px 10px; border-radius:6px; }
+    .menu a:hover { opacity:1; background:rgba(255,255,255,.06); }
+    .lang { display:flex; gap:4px; align-items:center; margin-left:auto; margin-right:16px; }
+    .lang a { color:#F1F5F9; opacity:.7; font-size:13px; font-weight:600; letter-spacing:.04em; text-decoration:none; padding:6px 8px; border-radius:6px; border:1px solid transparent; }
+    .lang a:hover { opacity:1; }
+    .lang a[aria-current="true"] { opacity:1; border-color:currentColor; }
+    a.workflow-card { display:block; color:inherit; text-decoration:none; }
+    a.workflow-card:focus-visible, .menu a:focus-visible, .lang a:focus-visible, .footer-links a:focus-visible, .logo:focus-visible { outline:2px solid var(--brand-400); outline-offset:3px; }
+    .footer-links a { color:rgba(255,255,255,.62); text-decoration:none; }
+    .footer-links a:hover { color:#fff; text-decoration:underline; }
+    .footer-text a { color:inherit; text-decoration:none; }
+    .footer-text a:hover { text-decoration:underline; }
+    section[id] { scroll-margin-top:72px; }
+    .doc { padding:120px 0 80px; background:#fff; color:#0F172A; min-height:70vh; }
+    .doc .doc-inner { width:min(760px, calc(100% - 40px)); margin:0 auto; }
+    .doc h1 { color:#0F172A; font-size:40px; letter-spacing:-.02em; line-height:1.15; margin:0 0 8px; }
+    .doc .updated { color:#475569; font-size:14px; margin:0 0 28px; }
+    .doc .intro { font-size:18px; line-height:1.6; color:#334155; margin:0 0 8px; }
+    .doc h2 { font-size:20px; margin:34px 0 8px; }
+    .doc p { line-height:1.7; color:#334155; font-size:16px; margin:0 0 12px; }
+    .doc a { color:var(--brand-600); }
+    @media (max-width: 900px) { .menu { display:none; } }
+    @media (max-width: 640px) { .lang { margin-right:8px; } .lang a { padding:5px 6px; font-size:12px; } .doc { padding-top:96px; } .doc h1 { font-size:30px; } }
+</style>
+<link href="/assets/fonts.css" rel="stylesheet"/>
+<link href="/assets/favicon.png" rel="icon" type="image/png"/>
+<link as="font" crossorigin="" href="/assets/fonts/inter-latin-wght-normal.woff2" rel="preload" type="font/woff2"/>
+<link href="https://bayqa.work/privacy/" rel="canonical"/>
+<link href="https://bayqa.work/privacy/" hreflang="en" rel="alternate"/>
+<link href="https://bayqa.work/ru/privacy/" hreflang="ru" rel="alternate"/>
+<link href="https://bayqa.work/privacy/" hreflang="x-default" rel="alternate"/>
+</head>
+<body>
+<header class="nav">
+<div class="nav-inner">
+<a class="logo" href="/"><img alt="" class="logo-mark" height="32" src="/assets/logo-mark.png" width="32"/>BAYQA</a><nav aria-label="Sections" class="menu"><a href="/#how">How it works</a><a href="/#what">About</a><a href="/#demo-scenario">Scenario</a><a href="/#depot">Demo data</a></nav><nav aria-label="Language" class="lang"><a aria-current="true" href="/privacy/" hreflang="en" lang="en">EN</a><a href="/ru/privacy/" hreflang="ru" lang="ru">RU</a></nav>
+<a class="btn small" href="mailto:info@bayqa.work?subject=BAYQA%20Demo%20Request">Request a Demo</a>
+</div>
+</header>
+<main><section class="doc"><div class="doc-inner"><h1>Privacy &amp; Data</h1><p class="updated">Last updated: 2 December 2026</p><p class="intro">This page explains what data the website bayqa.work handles. In short: very little.</p><h2>Summary</h2><p>The Site does not use cookies, analytics, advertising trackers, user accounts or forms. You do not need to give us any personal data to read it.</p><h2>When you visit the Site</h2><p>The Site is hosted on GitHub Pages. When your browser loads a page, GitHub, as the hosting provider, receives technical data such as your IP address and browser details, and may keep it in server logs under its own <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener" target="_blank">privacy statement</a>.</p><p>Fonts, images and scripts are served from the Site itself, so no data goes to font, analytics or advertising providers.</p><h2>When you email us</h2><p>If you write to <a href="mailto:info@bayqa.work">info@bayqa.work</a>, we receive your email address, your name if shown, and the content of your message. We use it only to answer you and to follow up on your request.</p><p>Messages are stored in our Microsoft 365 mailbox and kept only as long as needed for the correspondence. We do not sell this data and do not use it for advertising.</p><h2>Demonstration data</h2><p>The demonstration contains only synthetic data. No real worker, company or client data is shown or collected.</p><h2>LinkedIn</h2><p>Our LinkedIn page is operated on LinkedIn. What LinkedIn collects when you follow, message or comment is governed by LinkedIn’s own privacy policy.</p><h2>Your rights</h2><p>You can ask what data we hold about you, ask for it to be corrected or deleted, or withdraw your consent, by writing to <a href="mailto:info@bayqa.work">info@bayqa.work</a>. We reply within 30 days.</p><h2>Changes</h2><p>If we start collecting data on the Site (for example, through a practitioner panel form), we will update this page first and state what is collected, why and for how long.</p><h2>Contact</h2><p>Questions about this page: <a href="mailto:info@bayqa.work">info@bayqa.work</a>. See also our <a href="/legal/">Legal Disclaimer</a>.</p></div></section></main>
+<footer class="dark">
+<div class="container">
+<div class="footer-top">
+<div>
+<a class="logo" href="/"><img alt="" class="logo-mark" height="32" src="/assets/logo-mark.png" width="32"/>BAYQA</a>
+<div class="footer-text">The work operating platform<br/>for industrial operations.</div>
+<div class="footer-text" style="font-size:13px; opacity:.62;"><a href="/">bayqa.work</a></div>
+</div>
+<div class="footer-cta">
+<div style="color:rgba(255,255,255,.68); margin-bottom:16px;">Questions, feedback or a demo on synthetic data?<br/>Write to <a href="mailto:info@bayqa.work" style="color:inherit;">info@bayqa.work</a></div>
+<a class="btn" href="mailto:info@bayqa.work?subject=BAYQA%20Demo%20Request">Request a Demo →</a>
+</div>
+</div>
+<div class="claim-strip">BAYQA is a work structuring, routing, and records management platform. BAYQA does not approve work, issue permits, certify compliance, or guarantee safe work outcomes. BAYQA is in development; the demo uses synthetic data only.</div>
+<div class="footer-bottom">
+<span>© 2026 BAYQA. All rights reserved.</span>
+<span><em>Human decides. BAYQA records.</em></span>
+<span class="footer-links"><a href="/legal/">Legal Disclaimer</a> · <a href="/privacy/">Privacy &amp; Data</a> · <a href="https://www.linkedin.com/company/126574341" rel="noopener" target="_blank">LinkedIn</a></span>
+</div>
+</div>
+</footer>
+</body>
+</html>
