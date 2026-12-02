@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Join the BAYQA practitioner panel</title>
+<meta content="BAYQA is in development. We are looking for reviewers and ambassadors in the HSE community: people who can look at parts of the system, tell us where we are wrong, and, if they wish, help us reach practitioners. Tell us who you are and what you can judge. Joining creates no obligation." name="description"/>
+<meta content="Join the BAYQA practitioner panel" property="og:title"/>
+<meta content="BAYQA is in development. We are looking for reviewers and ambassadors in the HSE community: people who can look at parts of the system, tell us where we are wrong, and, if they wish, help us reach practitioners. Tell us who you are and what you can judge. Joining creates no obligation." property="og:description"/>
+<meta content="website" property="og:type"/>
+<meta content="https://bayqa.work/panel/" property="og:url"/>
+<style>
+    :root {
+      --bg-dark: #111827;
+      --bg-dark-2: #0D1527;
+      --bg-light: #F1F5F9;
+      --bg-white: #FFFFFF;
+      --brand-600: #0369A1;
+      --brand-700: #075985;
+      --brand-400: #38BDF8;
+      --border-default: #E2E8F0;
+      --border-dark: rgba(255,255,255,0.08);
+      --text-primary-dark: #0F172A;
+      --text-primary-light: #FFFFFF;
+      --text-secondary-light: rgba(255,255,255,0.65);
+      --text-secondary-dark: #475569;
+      --status-complete: #16A34A;
+      --status-review: #2563EB;
+      --status-amber: #D97706;
+      --max-width: 1200px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg-white);
+      color: var(--text-primary-dark);
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(var(--max-width), calc(100% - 40px)); margin: 0 auto; }
+    .section { padding: 96px 0; }
+    .dark { background: var(--bg-dark); color: var(--text-primary-light); }
+    .light { background: var(--bg-light); }
+    .white { background: var(--bg-white); }
+
+    .nav {
+      position: fixed;
+      inset: 0 0 auto 0;
+      height: 64px;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      border-bottom: 1px solid var(--border-dark);
+      background: rgba(17,24,39,0.74);
+      backdrop-filter: blur(18px);
+    }
+    .nav-inner {
+      width: min(var(--max-width), calc(100% - 40px));
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .logo {
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      font-size: 22px;
+      color: #fff;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--brand-600);
+      color: #fff;
+      border-radius: 8px;
+      padding: 14px 28px;
+      font-size: 15px;
+      font-weight: 700;
+      border: 1px solid rgba(255,255,255,0.08);
+      transition: transform .18s ease, background .18s ease, border-color .18s ease;
+    }
+    .btn:hover { background: var(--brand-700); transform: translateY(-2px); }
+    .btn.small { padding: 10px 18px; font-size: 14px; border-radius: 6px; }
+    .btn.ghost { background: transparent; border-color: rgba(255,255,255,0.20); }
+    .btn.ghost:hover { background: rgba(255,255,255,0.05); border-color: rgba(255,255,255,0.50); }
+
+    .hero {
+      min-height: 100dvh;
+      display: flex;
+      align-items: center;
+      text-align: center;
+      background:
+        radial-gradient(circle at top center, rgba(3,105,161,.18), rgba(3,105,161,0) 42%),
+        var(--bg-dark);
+      padding: 128px 0 96px;
+    }
+    .hero-content { max-width: 780px; margin: 0 auto; }
+    .eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .12em;
+      color: var(--brand-400);
+      text-transform: uppercase;
+      margin-bottom: 22px;
+    }
+    h1 {
+      font-size: clamp(44px, 8vw, 80px);
+      line-height: 1.04;
+      letter-spacing: -0.05em;
+      margin: 0;
+      color: #fff;
+      font-weight: 800;
+    }
+    .hero p {
+      max-width: 620px;
+      margin: 26px auto 0;
+      color: rgba(255,255,255,.72);
+      font-size: 20px;
+      line-height: 1.55;
+    }
+    .hero-actions { margin-top: 40px; display: flex; flex-direction: column; align-items: center; gap: 16px; }
+    .scenario-link { color: rgba(255,255,255,.52); font-size: 14px; }
+    .scenario-link:hover { color: rgba(255,255,255,.86); }
+    .trust-strip {
+      margin: 58px auto 0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      max-width: 760px;
+    }
+    .dark-tag {
+      border: 1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.045);
+      color: rgba(255,255,255,.56);
+      border-radius: 999px;
+      padding: 7px 13px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .section-label {
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .12em;
+      color: var(--brand-600);
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+    .dark .section-label { color: var(--brand-400); }
+    .section-title {
+      font-size: clamp(32px, 4vw, 48px);
+      line-height: 1.1;
+      letter-spacing: -0.035em;
+      margin: 0;
+      font-weight: 800;
+    }
+    .section-copy {
+      font-size: 18px;
+      line-height: 1.65;
+      max-width: 680px;
+      color: var(--text-secondary-dark);
+      margin: 22px auto 0;
+    }
+    .dark .section-copy { color: rgba(255,255,255,.65); }
+    .center { text-align: center; }
+
+    .workflow-grid {
+      margin-top: 48px;
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      gap: 14px;
+      position: relative;
+    }
+    .workflow-card {
+      background: white;
+      border: 1px solid var(--border-default);
+      border-radius: 10px;
+      padding: 18px 14px;
+      min-height: 176px;
+      transition: border-color .18s ease, transform .18s ease;
+    }
+    .workflow-card:hover { border-color: #93C5FD; transform: translateY(-2px); }
+    .step-num { color: var(--brand-600); font-size: 11px; font-weight: 800; letter-spacing: .08em; }
+    .step-icon { font-size: 22px; color: #94A3B8; margin-top: 18px; }
+    .workflow-card h3 { margin: 16px 0 8px; font-size: 14px; }
+    .workflow-card p { margin: 0; color: var(--text-secondary-dark); font-size: 13px; line-height: 1.5; }
+    .claim-note {
+      max-width: 620px;
+      margin: 40px auto 0;
+      text-align: center;
+      color: #94A3B8;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      gap: 72px;
+      align-items: center;
+    }
+    .body-text { color: var(--text-secondary-dark); font-size: 17px; line-height: 1.72; }
+    .check-list { list-style: none; padding: 0; margin: 28px 0 0; display: grid; gap: 12px; }
+    .check-list li { font-size: 15px; font-weight: 600; color: var(--text-primary-dark); }
+    .check-list li::before { content: "✓"; color: var(--brand-600); margin-right: 10px; font-weight: 800; }
+
+    .ui-card {
+      background: var(--bg-dark-2);
+      border: 1px solid var(--border-dark);
+      border-radius: 16px;
+      padding: 22px;
+      color: #fff;
+    }
+    .ui-header { display: flex; justify-content: space-between; align-items: center; color: rgba(255,255,255,.55); font-size: 13px; border-bottom: 1px solid var(--border-dark); padding-bottom: 16px; }
+    .ui-task { margin-top: 18px; }
+    .ui-task h3 { margin: 0; font-size: 16px; }
+    .ui-meta { color: rgba(255,255,255,.42); font-size: 12px; margin-top: 8px; }
+    .chip-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 20px; }
+    .chip {
+      border-radius: 10px;
+      padding: 14px;
+      border: 1px solid rgba(22,163,74,.25);
+      background: rgba(22,163,74,.13);
+      color: #86EFAC;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .auth-card {
+      margin-top: 14px;
+      border-radius: 10px;
+      padding: 16px;
+      border: 1px solid rgba(37,99,235,.28);
+      background: rgba(37,99,235,.14);
+      color: #BFDBFE;
+    }
+    .auth-card strong { display: block; color: #60A5FA; margin-bottom: 7px; }
+    .thumbs { margin-top: 18px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .thumb { height: 46px; border-radius: 6px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.10); }
+    .closed { display: inline-flex; margin-top: 16px; padding: 7px 10px; border-radius: 999px; color: #86EFAC; background: rgba(22,163,74,.13); border: 1px solid rgba(22,163,74,.25); font-size: 12px; font-weight: 700; }
+
+    .scenario-tags { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 8px; }
+    .scenario-timeline {
+      margin-top: 46px;
+      display: grid;
+      grid-template-columns: repeat(6, minmax(160px, 1fr));
+      gap: 14px;
+    }
+    .story-card {
+      background: rgba(255,255,255,.03);
+      border: 1px solid rgba(255,255,255,.08);
+      border-radius: 12px;
+      padding: 20px;
+      min-height: 276px;
+      transition: border-color .18s ease, transform .18s ease;
+    }
+    .story-card:hover { border-color: rgba(255,255,255,.20); transform: translateY(-2px); }
+    .story-num { color: var(--brand-400); font-size: 11px; font-weight: 800; letter-spacing: .08em; }
+    .story-person { margin-top: 24px; font-size: 13px; font-weight: 800; color: #fff; }
+    .story-role { color: rgba(255,255,255,.45); font-size: 12px; margin-top: 4px; }
+    .story-action { margin-top: 18px; font-size: 15px; font-weight: 700; line-height: 1.35; color: #fff; }
+    .story-action span {
+      display: block;
+      margin-bottom: 7px;
+      color: rgba(255,255,255,.38);
+      font-size: 11px;
+      line-height: 1;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      font-weight: 800;
+    }
+    .story-record { border-top: 1px solid rgba(255,255,255,.08); margin-top: 18px; padding-top: 14px; color: rgba(255,255,255,.42); font-size: 12px; line-height: 1.5; }
+    .story-record strong { display: block; color: var(--brand-400); font-size: 13px; margin-top: 5px; }
+
+    .depot-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+    .stat-card {
+      background: white;
+      border: 1px solid var(--border-default);
+      border-radius: 12px;
+      padding: 28px 24px;
+    }
+    .stat-card strong { display: block; font-size: 48px; line-height: 1; letter-spacing: -0.04em; }
+    .stat-card span { display: block; margin-top: 9px; color: var(--text-secondary-dark); font-size: 14px; font-weight: 600; }
+    .zone-tags { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 8px; }
+    .zone-tag {
+      background: #fff;
+      border: 1px solid var(--border-default);
+      border-radius: 999px;
+      padding: 6px 12px;
+      color: var(--text-secondary-dark);
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .callout {
+      margin-top: 24px;
+      background: #EFF6FF;
+      border-left: 3px solid var(--brand-600);
+      border-radius: 0 8px 8px 0;
+      padding: 16px 20px;
+      font-size: 14px;
+      line-height: 1.6;
+      color: #1E40AF;
+    }
+
+    footer { padding: 72px 0 34px; }
+    .footer-top {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: start;
+    }
+    .footer-text { color: rgba(255,255,255,.52); line-height: 1.5; margin-top: 12px; }
+    .footer-cta { text-align: right; }
+    .claim-strip {
+      border-top: 1px solid var(--border-dark);
+      margin-top: 44px;
+      padding-top: 26px;
+      color: rgba(255,255,255,.30);
+      font-size: 12px;
+      line-height: 1.6;
+      max-width: 720px;
+    }
+    .footer-bottom {
+      border-top: 1px solid var(--border-dark);
+      margin-top: 24px;
+      padding-top: 22px;
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      color: rgba(255,255,255,.30);
+      font-size: 13px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 980px) {
+      .workflow-grid { grid-template-columns: repeat(2, 1fr); }
+      .two-col { grid-template-columns: 1fr; gap: 46px; }
+      .scenario-timeline { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 12px; }
+      .story-card { min-width: 250px; scroll-snap-align: start; }
+    }
+    @media (max-width: 640px) {
+      .container, .nav-inner { width: min(100% - 32px, var(--max-width)); }
+      .nav { height: 56px; }
+      .logo { font-size: 20px; }
+      .btn.small { padding: 8px 12px; font-size: 12px; }
+      .section { padding: 64px 0; }
+      .hero { min-height: 92dvh; padding: 92px 0 60px; }
+      .hero p { font-size: 17px; }
+      .hero .btn { width: 100%; }
+      .trust-strip { margin-top: 42px; }
+      .workflow-grid { grid-template-columns: 1fr; }
+      .workflow-card { min-height: auto; }
+      .section-copy { font-size: 16px; }
+      .chip-row { grid-template-columns: 1fr; }
+      .depot-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+      .stat-card { padding: 22px 16px; }
+      .stat-card strong { font-size: 36px; }
+      .footer-top { grid-template-columns: 1fr; gap: 32px; }
+      .footer-cta { text-align: left; }
+      .footer-cta .btn { width: 100%; }
+      .footer-bottom { flex-direction: column; }
+    }
+  
+    @font-face{}
+    .logo { display:inline-flex; align-items:center; gap:10px; text-decoration:none; }
+    .logo-mark { width:32px; height:32px; display:block; }
+    .menu { display:flex; gap:4px; margin-left:28px; }
+    .menu a { color:#F1F5F9; opacity:.7; font-size:14px; font-weight:500; text-decoration:none; padding:8px 10px; border-radius:6px; }
+    .menu a:hover { opacity:1; background:rgba(255,255,255,.06); }
+    .lang { display:flex; gap:4px; align-items:center; margin-left:auto; margin-right:16px; }
+    .lang a { color:#F1F5F9; opacity:.7; font-size:13px; font-weight:600; letter-spacing:.04em; text-decoration:none; padding:6px 8px; border-radius:6px; border:1px solid transparent; }
+    .lang a:hover { opacity:1; }
+    .lang a[aria-current="true"] { opacity:1; border-color:currentColor; }
+    a.workflow-card { display:block; color:inherit; text-decoration:none; }
+    a.workflow-card:focus-visible, .menu a:focus-visible, .lang a:focus-visible, .footer-links a:focus-visible, .logo:focus-visible { outline:2px solid var(--brand-400); outline-offset:3px; }
+    .footer-links a { color:rgba(255,255,255,.62); text-decoration:none; }
+    .footer-links a:hover { color:#fff; text-decoration:underline; }
+    .footer-text a { color:inherit; text-decoration:none; }
+    .footer-text a:hover { text-decoration:underline; }
+    section[id] { scroll-margin-top:72px; }
+    .doc { padding:120px 0 80px; background:#fff; color:#0F172A; min-height:70vh; }
+    .doc .doc-inner { width:min(760px, calc(100% - 40px)); margin:0 auto; }
+    .doc h1 { color:#0F172A; font-size:40px; letter-spacing:-.02em; line-height:1.15; margin:0 0 8px; }
+    .doc .updated { color:#475569; font-size:14px; margin:0 0 28px; }
+    .doc .intro { font-size:18px; line-height:1.6; color:#334155; margin:0 0 8px; }
+    .doc h2 { font-size:20px; margin:34px 0 8px; }
+    .doc p { line-height:1.7; color:#334155; font-size:16px; margin:0 0 12px; }
+    .doc a { color:var(--brand-600); }
+    @media (max-width: 900px) { .menu { display:none; } }
+    @media (max-width: 640px) { .lang { margin-right:8px; } .lang a { padding:5px 6px; font-size:12px; } .doc { padding-top:96px; } .doc h1 { font-size:30px; } }
+
+    .panel-form { margin:18px 0 8px; padding:22px; border:1px solid #E2E8F0; border-radius:14px; background:#F8FAFC; }
+    .panel-form label.f { display:block; font-size:14px; font-weight:600; color:#0F172A; margin:14px 0 6px; }
+    .panel-form input[type=text], .panel-form select, .panel-form textarea { width:100%; font:inherit; font-size:16px; padding:10px 12px; border:1px solid #CBD5E1; border-radius:8px; background:#fff; color:#0F172A; }
+    .panel-form fieldset { border:0; padding:0; margin:14px 0 0; }
+    .panel-form legend { font-size:14px; font-weight:600; color:#0F172A; padding:0; margin-bottom:6px; }
+    .panel-form .chk { display:flex; gap:10px; align-items:flex-start; font-size:15px; line-height:1.5; color:#334155; margin:6px 0; }
+    .panel-form .chk input { margin-top:4px; }
+    .panel-actions { display:flex; gap:12px; flex-wrap:wrap; margin-top:20px; }
+    .panel-actions button { font:inherit; font-weight:600; font-size:16px; padding:12px 20px; border-radius:10px; cursor:pointer; border:1px solid #0369A1; }
+    .panel-actions .go { background:#0369A1; color:#fff; }
+    .panel-actions .alt { background:#fff; color:#0369A1; }
+    .panel-msg { margin-top:12px; font-size:14px; color:#B45309; min-height:20px; }
+    .panel-note { font-size:14px; color:#475569; margin-top:14px; line-height:1.6; }
+    .doc ul { margin:0 0 12px 20px; padding:0; color:#334155; line-height:1.7; }
+</style>
+<link href="/assets/fonts.css" rel="stylesheet"/>
+<link href="/assets/favicon.png" rel="icon" type="image/png"/>
+<link as="font" crossorigin="" href="/assets/fonts/inter-latin-wght-normal.woff2" rel="preload" type="font/woff2"/>
+<link href="https://bayqa.work/panel/" rel="canonical"/>
+<link href="https://bayqa.work/panel/" hreflang="en" rel="alternate"/>
+
+<link href="https://bayqa.work/panel/" hreflang="x-default" rel="alternate"/>
+</head>
+<body>
+<header class="nav">
+<div class="nav-inner">
+<a class="logo" href="/"><img alt="" class="logo-mark" height="32" src="/assets/logo-mark.png" width="32"/>BAYQA</a><nav aria-label="Sections" class="menu"><a href="/#how">How it works</a><a href="/#what">About</a><a href="/#demo-scenario">Scenario</a><a href="/#depot">Demo data</a></nav><nav aria-label="Language" class="lang"><a aria-current="true" href="/panel/" hreflang="en" lang="en">EN</a><a href="/ru/" hreflang="ru" lang="ru">RU</a></nav>
+<a class="btn small" href="mailto:info@bayqa.work?subject=BAYQA%20Demo%20Request">Request a Demo</a>
+</div>
+</header>
+<main><section class="doc"><div class="doc-inner"><h1>Join the BAYQA practitioner panel</h1><p class="intro">BAYQA is in development. We are looking for reviewers and ambassadors in the HSE community: people who can look at parts of the system, tell us where we are wrong, and, if they wish, help us reach practitioners. Tell us who you are and what you can judge. Joining creates no obligation.</p><h2>What we will ask you</h2><ul><li>To comment on case reviews built from public sources.</li><li>To point us to situations where work information is lost on site.</li><li>To review blocks of the system (for example the work flow, Stop-5, permit-to-work reference, closure and records) and give comments, for about 20 minutes at a time.</li><li>If you wish, to become an ambassador in your HSE community. Ambassador terms, if any, are agreed with you separately and in writing; nothing is promised on this page.</li></ul><h2>Panel rules</h2><ul><li>Your opinion is independent. Taking part does not mean you endorse BAYQA.</li><li>We use your name only if you tell us we may.</li><li>Panel membership and reviews are unpaid. No sales calls.</li><li>You can leave and ask us to delete your data at any time.</li></ul><h2>Your details</h2><form class="panel-form" id="pf" onsubmit="return false"><label class="f" for="f_name">Name *</label><input autocomplete="off" id="f_name" type="text"/><label class="f" for="f_role">Role and organisation (or only the sector)</label><input autocomplete="off" id="f_role" type="text"/><label class="f" for="f_country">Country / region</label><input autocomplete="off" id="f_country" type="text"/><label class="f" for="f_sector">Sector</label><select id="f_sector"><option value=""></option><option>Oil and gas</option><option>Mining</option><option>Construction</option><option>Maintenance and repair</option><option>Chemicals</option><option>Marine / ports</option><option>Utilities and energy</option><option>Training / consulting</option><option>Other</option></select><label class="f" for="f_years">Years in occupational safety</label><select id="f_years"><option value=""></option><option>Under 3</option><option>3–10</option><option>10–20</option><option>20+</option></select><label class="f" for="f_areas">Where you can judge</label><input autocomplete="off" id="f_areas" type="text"/><label class="f" for="f_linkedin">LinkedIn profile (optional)</label><input autocomplete="off" id="f_linkedin" type="text"/><fieldset><legend>What interests you</legend><label class="chk"><input name="int" type="checkbox" value="Commenting on case reviews"/><span>Commenting on case reviews</span></label><label class="chk"><input name="int" type="checkbox" value="Pointing out cases"/><span>Pointing out cases</span></label><label class="chk"><input name="int" type="checkbox" value="Reviewing blocks of the system"/><span>Reviewing blocks of the system</span></label><label class="chk"><input name="int" type="checkbox" value="Staying informed"/><span>Staying informed</span></label><label class="chk"><input name="int" type="checkbox" value="Becoming an ambassador in the HSE community (terms agreed separately, nothing promised)"/><span>Becoming an ambassador in the HSE community (terms agreed separately, nothing promised)</span></label></fieldset><label class="f" for="f_conflict">Do you have any ties that could be a conflict of interest (for example, work or advice for a competing product)?</label><input autocomplete="off" id="f_conflict" type="text"/><label class="chk" style="margin-top:16px"><input id="c1" type="checkbox"/><span>I agree that BAYQA keeps what I send in order to contact me about the panel. It is not shared with third parties. I can ask to delete it at any time. *</span></label><label class="chk"><input id="c2" type="checkbox"/><span>You may name me as a panel member (optional).</span></label><div class="panel-actions"><button class="go" id="b_mail" type="button">Prepare my e-mail</button><button class="alt" id="b_copy" type="button">Copy the text</button></div><div class="panel-msg" id="pm" role="status"></div></form><p class="panel-note">This page does not send anything. The button opens a pre-filled e-mail to info@bayqa.work in your own mail app; you read it and press send. If nothing opens, copy the text and send it from any mail.</p><script>(function(){var C={"mail": "info@bayqa.work", "subject": "BAYQA practitioner panel: join", "labels": {"name": "Name", "role": "Role / organisation", "country": "Country / region", "sector": "Sector", "years": "Years in occupational safety", "areas": "Where I can judge", "linkedin": "LinkedIn", "interests": "Interests", "conflict": "Possible conflict of interest", "name_ok": "May be named as panel member", "yes": "yes", "no": "no"}, "need": "Please enter your name and tick the agreement.", "copied": "Copied. Paste it into an e-mail to info@bayqa.work.", "agree": "I agree that BAYQA keeps what I send in order to contact me about the panel.", "keys": ["name", "role", "country", "sector", "years", "areas", "linkedin"]};function v(i){var x=document.getElementById(i);return x?x.value.trim():""}function body(){var L=C.labels,r=[];C.keys.forEach(function(k){var t=v("f_"+k);if(t)r.push(L[k]+": "+t)});var ints=[].slice.call(document.querySelectorAll("input[name=int]:checked")).map(function(x){return x.value});if(ints.length)r.push(L.interests+": "+ints.join("; "));var c=v("f_conflict");if(c)r.push(L.conflict+": "+c);r.push(L.name_ok+": "+(document.getElementById("c2").checked?L.yes:L.no));r.push("",C.agree);return r.join("\n")}function ok(){var m=document.getElementById("pm");if(!v("f_name")||!document.getElementById("c1").checked){m.textContent=C.need;return false}m.textContent="";return true}document.getElementById("b_mail").onclick=function(){if(!ok())return;location.href="mailto:"+C.mail+"?subject="+encodeURIComponent(C.subject)+"&body="+encodeURIComponent(body())};document.getElementById("b_copy").onclick=function(){if(!ok())return;var t=body(),m=document.getElementById("pm");var done=function(){m.style.color="#047857";m.textContent=C.copied};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,function(){m.textContent=t})}else{var a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy");done()}catch(e){m.textContent=t}document.body.removeChild(a)}};})();</script></div></section></main>
+<footer class="dark">
+<div class="container">
+<div class="footer-top">
+<div>
+<a class="logo" href="/"><img alt="" class="logo-mark" height="32" src="/assets/logo-mark.png" width="32"/>BAYQA</a>
+<div class="footer-text">The work operating platform<br/>for industrial operations.</div>
+<div class="footer-text" style="font-size:13px; opacity:.62;"><a href="/">bayqa.work</a></div>
+</div>
+<div class="footer-cta">
+<div style="color:rgba(255,255,255,.68); margin-bottom:16px;">Questions, feedback or a demo on synthetic data?<br/>Write to <a href="mailto:info@bayqa.work" style="color:inherit;">info@bayqa.work</a></div>
+<a class="btn" href="mailto:info@bayqa.work?subject=BAYQA%20Demo%20Request">Request a Demo →</a>
+</div>
+</div>
+<div class="claim-strip">BAYQA is a work structuring, routing, and records management platform. BAYQA does not approve work, issue permits, certify compliance, or guarantee safe work outcomes. BAYQA is in development; the demo uses synthetic data only.</div>
+<div class="footer-bottom">
+<span>© 2026 BAYQA. All rights reserved.</span>
+<span><em>Human decides. BAYQA records.</em></span>
+<span class="footer-links"><a href="/legal/">Legal Disclaimer</a> · <a href="/privacy/">Privacy &amp; Data</a> · <a href="https://www.linkedin.com/company/126574341" rel="noopener" target="_blank">LinkedIn</a></span>
+</div>
+</div>
+</footer>
+</body>
+</html>
