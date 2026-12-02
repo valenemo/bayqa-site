@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+
+<html lang="ru">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>BAYQA — Работа. Контроль. Закрытие. Запись.</title>
+<meta content="BAYQA структурирует промышленные работы от заявки до итоговой записи. Человек решает. BAYQA фиксирует." name="description"/>
+<meta content="BAYQA — Работа. Контроль. Закрытие. Запись." property="og:title"/>
+<meta content="BAYQA структурирует промышленные работы от заявки до итоговой записи. Одна платформа для операционных служб, руководителей работ и HSE-команд." property="og:description"/>
+<meta content="website" property="og:type"/>
+<meta content="https://bayqa.work/ru/" property="og:url"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<style>
+    :root {
+      --bg-dark: #111827;
+      --bg-dark-2: #0D1527;
+      --bg-light: #F1F5F9;
+      --bg-white: #FFFFFF;
+      --brand-600: #0369A1;
+      --brand-700: #075985;
+      --brand-400: #38BDF8;
+      --border-default: #E2E8F0;
+      --border-dark: rgba(255,255,255,0.08);
+      --text-primary-dark: #0F172A;
+      --text-primary-light: #FFFFFF;
+      --text-secondary-light: rgba(255,255,255,0.65);
+      --text-secondary-dark: #475569;
+      --status-complete: #16A34A;
+      --status-review: #2563EB;
+      --status-amber: #D97706;
+      --max-width: 1200px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg-white);
+      color: var(--text-primary-dark);
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(var(--max-width), calc(100% - 40px)); margin: 0 auto; }
+    .section { padding: 96px 0; }
+    .dark { background: var(--bg-dark); color: var(--text-primary-light); }
+    .light { background: var(--bg-light); }
+    .white { background: var(--bg-white); }
+
+    .nav {
+      position: fixed;
+      inset: 0 0 auto 0;
+      height: 64px;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      border-bottom: 1px solid var(--border-dark);
+      background: rgba(17,24,39,0.74);
+      backdrop-filter: blur(18px);
+    }
+    .nav-inner {
+      width: min(var(--max-width), calc(100% - 40px));
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .logo {
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      font-size: 22px;
+      color: #fff;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--brand-600);
+      color: #fff;
+      border-radius: 8px;
+      padding: 14px 28px;
+      font-size: 15px;
+      font-weight: 700;
+      border: 1px solid rgba(255,255,255,0.08);
+      transition: transform .18s ease, background .18s ease, border-color .18s ease;
+    }
+    .btn:hover { background: var(--brand-700); transform: translateY(-2px); }
+    .btn.small { padding: 10px 18px; font-size: 14px; border-radius: 6px; }
+    .btn.ghost { background: transparent; border-color: rgba(255,255,255,0.20); }
+    .btn.ghost:hover { background: rgba(255,255,255,0.05); border-color: rgba(255,255,255,0.50); }
+
+    .hero {
+      min-height: 100dvh;
+      display: flex;
+      align-items: center;
+      text-align: center;
+      background:
+        radial-gradient(circle at top center, rgba(3,105,161,.18), rgba(3,105,161,0) 42%),
+        var(--bg-dark);
+      padding: 128px 0 96px;
+    }
+    .hero-content { max-width: 780px; margin: 0 auto; }
+    .eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .12em;
+      color: var(--brand-400);
+      text-transform: uppercase;
+      margin-bottom: 22px;
+    }
+    h1 {
+      font-size: clamp(44px, 8vw, 80px);
+      line-height: 1.04;
+      letter-spacing: -0.05em;
+      margin: 0;
+      color: #fff;
+      font-weight: 800;
+    }
+    .hero p {
+      max-width: 620px;
+      margin: 26px auto 0;
+      color: rgba(255,255,255,.72);
+      font-size: 20px;
+      line-height: 1.55;
+    }
+    .hero-actions { margin-top: 40px; display: flex; flex-direction: column; align-items: center; gap: 16px; }
+    .scenario-link { color: rgba(255,255,255,.52); font-size: 14px; }
+    .scenario-link:hover { color: rgba(255,255,255,.86); }
+    .trust-strip {
+      margin: 58px auto 0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      max-width: 760px;
+    }
+    .dark-tag {
+      border: 1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.045);
+      color: rgba(255,255,255,.56);
+      border-radius: 999px;
+      padding: 7px 13px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .section-label {
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .12em;
+      color: var(--brand-600);
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+    .dark .section-label { color: var(--brand-400); }
+    .section-title {
+      font-size: clamp(32px, 4vw, 48px);
+      line-height: 1.1;
+      letter-spacing: -0.035em;
+      margin: 0;
+      font-weight: 800;
+    }
+    .section-copy {
+      font-size: 18px;
+      line-height: 1.65;
+      max-width: 680px;
+      color: var(--text-secondary-dark);
+      margin: 22px auto 0;
+    }
+    .dark .section-copy { color: rgba(255,255,255,.65); }
+    .center { text-align: center; }
+
+    .workflow-grid {
+      margin-top: 48px;
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      gap: 14px;
+      position: relative;
+    }
+    .workflow-card {
+      background: white;
+      border: 1px solid var(--border-default);
+      border-radius: 10px;
+      padding: 18px 14px;
+      min-height: 176px;
+      transition: border-color .18s ease, transform .18s ease;
+    }
+    .workflow-card:hover { border-color: #93C5FD; transform: translateY(-2px); }
+    .step-num { color: var(--brand-600); font-size: 11px; font-weight: 800; letter-spacing: .08em; }
+    .step-icon { font-size: 22px; color: #94A3B8; margin-top: 18px; }
+    .workflow-card h3 { margin: 16px 0 8px; font-size: 14px; }
+    .workflow-card p { margin: 0; color: var(--text-secondary-dark); font-size: 13px; line-height: 1.5; }
+    .claim-note {
+      max-width: 620px;
+      margin: 40px auto 0;
+      text-align: center;
+      color: #94A3B8;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      gap: 72px;
+      align-items: center;
+    }
+    .body-text { color: var(--text-secondary-dark); font-size: 17px; line-height: 1.72; }
+    .check-list { list-style: none; padding: 0; margin: 28px 0 0; display: grid; gap: 12px; }
+    .check-list li { font-size: 15px; font-weight: 600; color: var(--text-primary-dark); }
+    .check-list li::before { content: "✓"; color: var(--brand-600); margin-right: 10px; font-weight: 800; }
+
+    .ui-card {
+      background: var(--bg-dark-2);
+      border: 1px solid var(--border-dark);
+      border-radius: 16px;
+      padding: 22px;
+      color: #fff;
+    }
+    .ui-header { display: flex; justify-content: space-between; align-items: center; color: rgba(255,255,255,.55); font-size: 13px; border-bottom: 1px solid var(--border-dark); padding-bottom: 16px; }
+    .ui-task { margin-top: 18px; }
+    .ui-task h3 { margin: 0; font-size: 16px; }
+    .ui-meta { color: rgba(255,255,255,.42); font-size: 12px; margin-top: 8px; }
+    .chip-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 20px; }
+    .chip {
+      border-radius: 10px;
+      padding: 14px;
+      border: 1px solid rgba(22,163,74,.25);
+      background: rgba(22,163,74,.13);
+      color: #86EFAC;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .auth-card {
+      margin-top: 14px;
+      border-radius: 10px;
+      padding: 16px;
+      border: 1px solid rgba(37,99,235,.28);
+      background: rgba(37,99,235,.14);
+      color: #BFDBFE;
+    }
+    .auth-card strong { display: block; color: #60A5FA; margin-bottom: 7px; }
+    .thumbs { margin-top: 18px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .thumb { height: 46px; border-radius: 6px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.10); }
+    .closed { display: inline-flex; margin-top: 16px; padding: 7px 10px; border-radius: 999px; color: #86EFAC; background: rgba(22,163,74,.13); border: 1px solid rgba(22,163,74,.25); font-size: 12px; font-weight: 700; }
+
+    .scenario-tags { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 8px; }
+    .scenario-timeline {
+      margin-top: 46px;
+      display: grid;
+      grid-template-columns: repeat(6, minmax(160px, 1fr));
+      gap: 14px;
+    }
+    .story-card {
+      background: rgba(255,255,255,.03);
+      border: 1px solid rgba(255,255,255,.08);
+      border-radius: 12px;
+      padding: 20px;
+      min-height: 276px;
+      transition: border-color .18s ease, transform .18s ease;
+    }
+    .story-card:hover { border-color: rgba(255,255,255,.20); transform: translateY(-2px); }
+    .story-num { color: var(--brand-400); font-size: 11px; font-weight: 800; letter-spacing: .08em; }
+    .story-person { margin-top: 24px; font-size: 13px; font-weight: 800; color: #fff; }
+    .story-role { color: rgba(255,255,255,.45); font-size: 12px; margin-top: 4px; }
+    .story-action { margin-top: 18px; font-size: 15px; font-weight: 700; line-height: 1.35; color: #fff; }
+    .story-action span {
+      display: block;
+      margin-bottom: 7px;
+      color: rgba(255,255,255,.38);
+      font-size: 11px;
+      line-height: 1;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      font-weight: 800;
+    }
+    .story-record { border-top: 1px solid rgba(255,255,255,.08); margin-top: 18px; padding-top: 14px; color: rgba(255,255,255,.42); font-size: 12px; line-height: 1.5; }
+    .story-record strong { display: block; color: var(--brand-400); font-size: 13px; margin-top: 5px; }
+
+    .depot-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+    .stat-card {
+      background: white;
+      border: 1px solid var(--border-default);
+      border-radius: 12px;
+      padding: 28px 24px;
+    }
+    .stat-card strong { display: block; font-size: 48px; line-height: 1; letter-spacing: -0.04em; }
+    .stat-card span { display: block; margin-top: 9px; color: var(--text-secondary-dark); font-size: 14px; font-weight: 600; }
+    .zone-tags { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 8px; }
+    .zone-tag {
+      background: #fff;
+      border: 1px solid var(--border-default);
+      border-radius: 999px;
+      padding: 6px 12px;
+      color: var(--text-secondary-dark);
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .callout {
+      margin-top: 24px;
+      background: #EFF6FF;
+      border-left: 3px solid var(--brand-600);
+      border-radius: 0 8px 8px 0;
+      padding: 16px 20px;
+      font-size: 14px;
+      line-height: 1.6;
+      color: #1E40AF;
+    }
+
+    footer { padding: 72px 0 34px; }
+    .footer-top {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: start;
+    }
+    .footer-text { color: rgba(255,255,255,.52); line-height: 1.5; margin-top: 12px; }
+    .footer-cta { text-align: right; }
+    .claim-strip {
+      border-top: 1px solid var(--border-dark);
+      margin-top: 44px;
+      padding-top: 26px;
+      color: rgba(255,255,255,.30);
+      font-size: 12px;
+      line-height: 1.6;
+      max-width: 720px;
+    }
+    .footer-bottom {
+      border-top: 1px solid var(--border-dark);
+      margin-top: 24px;
+      padding-top: 22px;
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      color: rgba(255,255,255,.30);
+      font-size: 13px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 980px) {
+      .workflow-grid { grid-template-columns: repeat(2, 1fr); }
+      .two-col { grid-template-columns: 1fr; gap: 46px; }
+      .scenario-timeline { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 12px; }
+      .story-card { min-width: 250px; scroll-snap-align: start; }
+    }
+    @media (max-width: 640px) {
+      .container, .nav-inner { width: min(100% - 32px, var(--max-width)); }
+      .nav { height: 56px; }
+      .logo { font-size: 20px; }
+      .btn.small { padding: 8px 12px; font-size: 12px; }
+      .section { padding: 64px 0; }
+      .hero { min-height: 92dvh; padding: 92px 0 60px; }
+      .hero p { font-size: 17px; }
+      .hero .btn { width: 100%; }
+      .trust-strip { margin-top: 42px; }
+      .workflow-grid { grid-template-columns: 1fr; }
+      .workflow-card { min-height: auto; }
+      .section-copy { font-size: 16px; }
+      .chip-row { grid-template-columns: 1fr; }
+      .depot-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+      .stat-card { padding: 22px 16px; }
+      .stat-card strong { font-size: 36px; }
+      .footer-top { grid-template-columns: 1fr; gap: 32px; }
+      .footer-cta { text-align: left; }
+      .footer-cta .btn { width: 100%; }
+      .footer-bottom { flex-direction: column; }
+    }
+  
+    .lang { display:flex; gap:4px; align-items:center; margin-left:auto; margin-right:16px; }
+    .lang a { color:#F1F5F9; opacity:.7; font-size:13px; font-weight:600; letter-spacing:.04em; text-decoration:none; padding:6px 8px; border-radius:6px; border:1px solid transparent; }
+    .lang a:hover { opacity:1; }
+    .lang a[aria-current="true"] { opacity:1; border-color:currentColor; }
+    @media (max-width: 640px) { .lang { margin-right:8px; } .lang a { padding:5px 6px; font-size:12px; } }
+</style>
+<link href="https://bayqa.work/ru/" rel="canonical"/>
+<link href="https://bayqa.work/" hreflang="en" rel="alternate"/>
+<link href="https://bayqa.work/ru/" hreflang="ru" rel="alternate"/>
+<link href="https://bayqa.work/" hreflang="x-default" rel="alternate"/>
+</head>
+<body>
+<header class="nav">
+<div class="nav-inner">
+<a class="logo" href="#">BAYQA</a><nav aria-label="Language" class="lang"><a href="/" hreflang="en" lang="en">EN</a><a aria-current="true" href="/ru/" hreflang="ru" lang="ru">RU</a></nav>
+<a class="btn small" href="mailto:info@bayqa.work?subject=BAYQA%20Demo%20Request">Запросить демо</a>
+</div>
+</header>
+<main>
+<section class="hero dark">
+<div class="container hero-content">
+<div class="eyebrow">Платформа для промышленных операций · В разработке</div>
+<h1>Работа. Контроль.<br/>Закрытие. Запись.</h1>
+<p>BAYQA структурирует промышленные работы от заявки до итоговой записи.<br/>Человек решает. BAYQA фиксирует.</p>
+<div class="hero-actions">
+<a class="btn" href="mailto:info@bayqa.work?subject=BAYQA%20Demo%20Request">Запросить демо →</a>
+<a class="scenario-link" href="#demo-scenario">Смотреть сценарий ↓</a>
+</div>
+<div class="trust-strip">
+<span class="dark-tag">WorkHub</span>
+<span class="dark-tag">Stop-5</span>
+<span class="dark-tag">TARC</span>
+<span class="dark-tag">PTW (наряд-допуск)</span>
+<span class="dark-tag">Итоговая запись</span>
+</div>
+</div>
+</section>
+<section class="section light">
+<div class="container center">
+<div class="section-label">Как работает BAYQA</div>
+<h2 class="section-title">Один путь. От заявки на работу до итоговой записи.</h2>
+<p class="section-copy">BAYQA собирает заявки на работы, записи о рисках, допуски, подтверждающие материалы и закрытие в одну структурированную последовательность, видимую руководителям без восстановления картины из чатов и бумаг.</p>
+<div class="workflow-grid">
+<article class="workflow-card"><div class="step-num">01</div><div class="step-icon">○</div><h3>Заявка на работу</h3><p>Потребность зафиксирована, а не потеряна в сообщениях чата.</p></article>
+<article class="workflow-card"><div class="step-num">02</div><div class="step-icon">○</div><h3>Рабочее задание</h3><p>Одна главная запись хранит бригаду, место и объём работы.</p></article>
+<article class="workflow-card"><div class="step-num">03</div><div class="step-icon">○</div><h3>Stop-5</h3><p>Работники проходят быструю проверку перед началом прямо на месте работ.</p></article>
+<article class="workflow-card"><div class="step-num">04</div><div class="step-icon">○</div><h3>TARC</h3><p>Руководитель работ фиксирует анализ опасностей и меры контроля.</p></article>
+<article class="workflow-card"><div class="step-num">05</div><div class="step-icon">○</div><h3>PTW (наряд-допуск)</h3><p>Если требуется, фиксируется факт выдачи разрешения.</p></article>
+<article class="workflow-card"><div class="step-num">06</div><div class="step-icon">○</div><h3>Подтверждающие материалы</h3><p>Фото и подтверждения ознакомления остаются связаны с заданием.</p></article>
+<article class="workflow-card"><div class="step-num">07</div><div class="step-icon">○</div><h3>Закрытие</h3><p>Работа формально закрывается записью с отметкой времени.</p></article>
+<article class="workflow-card"><div class="step-num">08</div><div class="step-icon">○</div><h3>Итоговая запись</h3><p>Один полный, доступный пакет, от заявки до закрытия.</p></article>
+</div>
+<p class="claim-note">Человек решает. BAYQA фиксирует. Каждое разрешение и решение принимает ответственный человек, а BAYQA структурирует путь и держит записи связанными.</p>
+</div>
+</section>
+<section class="section white">
+<div class="container two-col">
+<div>
+<div class="section-label">Что такое BAYQA</div>
+<h2 class="section-title">Рабочая платформа для промышленных операций.</h2>
+<p class="body-text">BAYQA — платформа структурирования работ и хранения подтверждений для служб эксплуатации, которые управляют обслуживанием, допусками, мерами контроля рисков и работой подрядчиков на промышленных объектах.</p>
+<p class="body-text">С момента поступления заявки BAYQA хранит полную запись: бригаду, TARC, ссылку на допуск, фотографии и закрытие, всё в одном месте.</p>
+<ul class="check-list">
+<li>Структурирует работу от заявки до закрытия</li>
+<li>Держит записи Stop-5, TARC и PTW связанными с заданием</li>
+<li>Подтверждения остаются в записи, а не в чьём-то телефоне</li>
+<li>Помогает подготовиться к аудиту: одна доступная итоговая запись</li>
+</ul>
+</div>
+<div class="ui-card">
+<div class="ui-header"><span>WorkHub</span><strong>BAYQA</strong></div>
+<div class="ui-task">
+<h3>Замена и сварка опоры трубопровода на высоте</h3>
+<div class="ui-meta">BD-Z-21 · 5 работников · Итоговая запись доступна</div>
+</div>
+<div class="chip-row">
+<div class="chip">Stop-5 · Выполнено</div>
+<div class="chip">TARC · Выполнено</div>
+</div>
+<div class="auth-card">
+<strong>Разрешение зафиксировано</strong>
+            Valentina Morozova<br/>
+            HSE-менеджер · 08:47
+          </div>
+<div class="thumbs"><div class="thumb"></div><div class="thumb"></div><div class="thumb"></div><div class="thumb"></div><div class="thumb"></div><div class="thumb"></div></div>
+<span class="closed">ЗАКРЫТО · 09:42</span>
+</div>
+</div>
+</section>
+<section class="section dark" id="demo-scenario">
+<div class="container">
+<div class="section-label">Реальный сценарий · RC1</div>
+<h2 class="section-title">Замена и сварка опоры трубопровода на высоте.</h2>
+<p class="section-copy" style="margin-left:0;">Ремонтные работы на BAYQA Depot. Огневые работы. Доступ с лесов. Пять работников. Один руководитель работ. Один HSE-менеджер. Посмотрите, как BAYQA структурирует запись от первой заявки до итоговой записи и как решение остаётся за человеком.</p>
+<div class="scenario-tags">
+<span class="dark-tag">BAYQA Depot</span><span class="dark-tag">Промышленное обслуживание</span><span class="dark-tag">Огневые работы</span><span class="dark-tag">Работы на высоте</span>
+</div>
+<div class="scenario-timeline">
+<article class="story-card"><div class="story-num">01</div><div class="story-person">Damir Akhmetov</div><div class="story-role">Руководитель ремонтных работ</div><div class="story-action"><span>Действие человека</span>Создаёт рабочее задание в WorkHub</div><div class="story-record">BAYQA фиксирует:<strong>ID задания · Место · Бригада · Время</strong>BD-WT-20260601-007</div></article>
+<article class="story-card"><div class="story-num">02</div><div class="story-person">Ruslan Bekmukhambetov</div><div class="story-role">Сварщик</div><div class="story-action"><span>Действие человека</span>Проходит Stop-5 на месте работ</div><div class="story-record">BAYQA фиксирует:<strong>Ответы Stop-5 · Подтверждение работника · Время отправки</strong>5 вопросов · Менее 2 мин</div></article>
+<article class="story-card"><div class="story-num">03</div><div class="story-person">Damir Akhmetov</div><div class="story-role">Руководитель работ</div><div class="story-action"><span>Действие человека</span>Составляет TARC: опасности, меры контроля, подтверждения ознакомления</div><div class="story-record">BAYQA фиксирует:<strong>Опасности · Меры контроля · Подтверждения бригады · Запись руководителя</strong>5 строк опасностей · Бригада подтвердила</div></article>
+<article class="story-card"><div class="story-num">04</div><div class="story-person">Valentina Morozova</div><div class="story-role">HSE-менеджер</div><div class="story-action"><span>Действие человека</span>Фиксирует ссылку на разрешение PTW</div><div class="story-record">BAYQA фиксирует:<strong>Ссылка на PTW · Ответственное лицо · Время выдачи разрешения</strong>Valentina Morozova · 08:47</div></article>
+<article class="story-card"><div class="story-num">05</div><div class="story-person">Руслан / бригада</div><div class="story-role">Рабочая бригада</div><div class="story-action"><span>Действие человека</span>Выполняет работу и делает фотографии</div><div class="story-record">BAYQA фиксирует:<strong>Фото · Подтверждения · Заметки о ходе работ</strong>6 элементов связаны с заданием</div></article>
+<article class="story-card"><div class="story-num">06</div><div class="story-person">Damir Akhmetov</div><div class="story-role">Руководитель работ</div><div class="story-action"><span>Действие человека</span>Фиксирует закрытие после завершения работы</div><div class="story-record">BAYQA фиксирует:<strong>Запись о закрытии · Итоговое время · Пакет итоговой записи</strong>Рабочее задание закрыто</div></article>
+</div>
+<p class="claim-note" style="color:rgba(255,255,255,.42);">Разрешение зафиксировано: Валентина Морозова, HSE-менеджер, в 08:47. BAYQA не выдаёт допуски. Решает уполномоченное лицо. BAYQA фиксирует решение.</p>
+<p class="center" style="margin-top:30px;"><a class="btn ghost" href="mailto:info@bayqa.work?subject=BAYQA%20Demo%20Walkthrough">Смотреть полный демо-сценарий →</a></p>
+</div>
+</section>
+<section class="section light">
+<div class="container two-col">
+<div>
+<div class="depot-grid">
+<div class="stat-card"><strong>280</strong><span>Синтетических<br/>сотрудников</span></div>
+<div class="stat-card"><strong>29</strong><span>Рабочих<br/>зон</span></div>
+<div class="stat-card"><strong>15</strong><span>Типы<br/>сценариев</span></div>
+<div class="stat-card"><strong>1</strong><span>Активный<br/>сценарий RC1</span></div>
+</div>
+<div class="zone-tags">
+<span class="zone-tag">Мастерская</span><span class="zone-tag">Сварка</span><span class="zone-tag">Леса/Высота</span><span class="zone-tag">Контейнеры СИЗ</span><span class="zone-tag">Склад</span><span class="zone-tag">АЗС</span><span class="zone-tag">Спасательная команда</span><span class="zone-tag">Медпункт</span><span class="zone-tag">Охрана</span>
+</div>
+</div>
+<div>
+<div class="section-label">BAYQA Depot</div>
+<h2 class="section-title">Полностью синтетическое промышленное предприятие, созданное для демонстрации.</h2>
+<p class="body-text">BAYQA Depot — полностью синтетическая база обслуживания и ремонта, созданная для демонстрации BAYQA от начала до конца: 280 синтетических сотрудников, 29 рабочих зон и 15 типов сценариев — обслуживание, изготовление, сварка, логистика, СИЗ, топливо и аварийные службы.</p>
+<p class="body-text">Каждая демонстрация, каждый скриншот и каждый сценарий взяты из BAYQA Depot. Ничего не придумывается под продажи.</p>
+<div class="callout">BAYQA Depot полностью синтетический. Нет реальной компании. Нет реальных работников. Нет реальных данных клиентов. Каждый элемент создан для демонстрации.</div>
+</div>
+</div>
+</section>
+</main>
+<footer class="dark">
+<div class="container">
+<div class="footer-top">
+<div>
+<div class="logo">BAYQA</div>
+<div class="footer-text">Рабочая платформа<br/>для промышленных операций.</div>
+<div class="footer-text" style="font-size:13px; opacity:.62;">bayqa.work</div>
+</div>
+<div class="footer-cta">
+<div style="color:rgba(255,255,255,.68); margin-bottom:16px;">Вопросы, отзывы или демо на синтетических данных?<br/>Напишите на <a href="mailto:info@bayqa.work" style="color:inherit;">info@bayqa.work</a></div>
+<a class="btn" href="mailto:info@bayqa.work?subject=BAYQA%20Demo%20Request">Запросить демо →</a>
+</div>
+</div>
+<div class="claim-strip">BAYQA — платформа структурирования и маршрутизации работ и управления записями. BAYQA не одобряет работы, не выдаёт допуски, не подтверждает соответствие требованиям и не гарантирует безопасный результат работ. BAYQA находится в разработке; демо использует только синтетические данные.</div>
+<div class="footer-bottom">
+<span>© 2026 BAYQA. Все права защищены.</span>
+<span><em>Человек решает. BAYQA фиксирует.</em></span>
+<span>Правовая оговорка · Конфиденциальность и данные</span>
+</div>
+</div>
+</footer>
+</body>
+</html>
