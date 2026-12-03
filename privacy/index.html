@@ -437,5 +437,5 @@
 </div>
 </div>
 </footer>
-</body>
+<script>(function(){var A="ABCDEFGHJKMNPQRSTUVWXYZ23456789";function ref(p){var d=new Date(),z=function(n){return(n<10?"0":"")+n},t="";var r=[0,0,0,0];try{r=crypto.getRandomValues(new Uint8Array(4))}catch(e){r=r.map(function(){return Math.floor(Math.random()*256)})}for(var i=0;i<4;i++)t+=A.charAt(r[i]%A.length);return p+"-"+d.getFullYear()+z(d.getMonth()+1)+z(d.getDate())+"-"+t}window.bqRef=ref;document.addEventListener("click",function(ev){var a=ev.target&&ev.target.closest?ev.target.closest('a[href^="mailto:info@bayqa.work?"]'):null;if(!a)return;var u=a.getAttribute("href"),m=u.match(/([?&])subject=([^&]*)/);if(!m)return;var s;try{s=decodeURIComponent(m[2])}catch(e){return}if(/\[[A-Z]{3}-\d{8}-[A-Z0-9]{4}\]/.test(s))return;var p=/review/i.test(s)?"REV":/panel/i.test(s)?"PAN":"DEM";ev.preventDefault();var ns=m[1]+"subject="+encodeURIComponent(s+" ["+ref(p)+"]");location.href=u.replace(m[0],function(){return ns})},true)})();</script></body>
 </html>
