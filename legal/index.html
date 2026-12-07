@@ -445,9 +445,31 @@
 <div class="footer-bottom">
 <span>© 2026 BAYQA. All rights reserved.</span>
 <span><em>Human decides. BAYQA records.</em></span>
-<span class="footer-links"><a href="/legal/">Legal Disclaimer</a> · <a href="/privacy/">Privacy &amp; Data</a> · <a href="https://www.linkedin.com/company/126574341" rel="noopener" target="_blank">LinkedIn</a></span>
+<span class="footer-links"><a href="/legal/">Legal Disclaimer</a> · <a href="/privacy/">Privacy &amp; Data</a> · <a href="https://www.linkedin.com/company/126574341" rel="noopener" target="_blank">LinkedIn</a> · <button class="cookie-settings" data-bq-consent-open="" type="button">Cookie settings</button></span>
 </div>
 </div>
 </footer>
-<script>(function(){var A="ABCDEFGHJKMNPQRSTUVWXYZ23456789";function ref(p){var d=new Date(),z=function(n){return(n<10?"0":"")+n},t="";var r=[0,0,0,0];try{r=crypto.getRandomValues(new Uint8Array(4))}catch(e){r=r.map(function(){return Math.floor(Math.random()*256)})}for(var i=0;i<4;i++)t+=A.charAt(r[i]%A.length);return p+"-"+d.getFullYear()+z(d.getMonth()+1)+z(d.getDate())+"-"+t}window.bqRef=ref;document.addEventListener("click",function(ev){var a=ev.target&&ev.target.closest?ev.target.closest('a[href^="mailto:info@bayqa.work?"]'):null;if(!a)return;var u=a.getAttribute("href"),m=u.match(/([?&])subject=([^&]*)/);if(!m)return;var s;try{s=decodeURIComponent(m[2])}catch(e){return}if(/\[[A-Z]{3}-\d{8}-[A-Z0-9]{4}\]/.test(s))return;var p=/review/i.test(s)?"REV":/panel/i.test(s)?"PAN":"DEM";ev.preventDefault();var ns=m[1]+"subject="+encodeURIComponent(s+" ["+ref(p)+"]");location.href=u.replace(m[0],function(){return ns})},true)})();</script></body>
+<style id="bq-consent-css">
+.cookie-settings { background:none; border:0; padding:0; margin:0; font:inherit; color:rgba(255,255,255,.62); cursor:pointer; }
+.cookie-settings:hover { color:#fff; text-decoration:underline; }
+.cookie-settings:focus-visible, #bq-consent button:focus-visible, #bq-consent a:focus-visible { outline:2px solid #fff; outline-offset:3px; }
+#bq-consent { position:fixed; left:16px; right:16px; bottom:16px; max-width:760px; margin:0 auto; z-index:2147483000; background:#0f172a; color:#fff; border:1px solid rgba(255,255,255,.25); border-radius:12px; padding:16px 18px; box-shadow:0 8px 30px rgba(0,0,0,.35); font-size:15px; line-height:1.5; }
+#bq-consent[hidden] { display:none; }
+#bq-consent p { margin:0 0 6px; }
+#bq-consent .bq-c-title { font-weight:700; }
+#bq-consent a { color:#fff; text-decoration:underline; }
+#bq-consent .bq-c-btns { display:flex; flex-wrap:wrap; gap:10px; margin-top:12px; }
+#bq-consent button { flex:1 1 150px; min-height:44px; padding:10px 16px; font:inherit; font-weight:600; color:#fff; background:transparent; border:1px solid #fff; border-radius:8px; cursor:pointer; }
+#bq-consent button:hover { background:rgba(255,255,255,.12); }
+</style><div id="bq-consent" role="dialog" aria-labelledby="bq-c-title" hidden><p class="bq-c-title" id="bq-c-title">Analytics cookies</p><p>We would like to use Google Analytics to count visits and see which pages are useful. Nothing is loaded unless you accept, and you can change your choice at any time. <a href="/privacy/">Privacy &amp; Data</a></p><div class="bq-c-btns"><button type="button" id="bq-c-yes">Accept analytics</button><button type="button" id="bq-c-no">Decline</button></div></div><script>(function(){var ID="G-9B8K1RE4NB",KEY="bq_consent",loaded=false;
+function get(){try{return localStorage.getItem(KEY)}catch(e){return null}}
+function put(v){try{localStorage.setItem(KEY,v)}catch(e){}}
+function load(){if(loaded)return;loaded=true;window["ga-disable-"+ID]=false;window.dataLayer=window.dataLayer||[];window.gtag=function(){window.dataLayer.push(arguments)};window.gtag("js",new Date());window.gtag("config",ID,{allow_google_signals:false,allow_ad_personalization_signals:false});var s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id="+ID;document.head.appendChild(s)}
+function clearCookies(){window["ga-disable-"+ID]=true;var doms=[null,location.hostname,"."+location.hostname,".bayqa.work"];document.cookie.split(";").forEach(function(c){var n=c.split("=")[0].replace(/^\s+|\s+$/g,"");if(n==="_ga"||n.indexOf("_ga_")===0){doms.forEach(function(d){document.cookie=n+"=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/"+(d?"; domain="+d:"")})}})}
+var box=document.getElementById("bq-consent");if(!box)return;
+function show(){box.hidden=false}function hide(){box.hidden=true}
+document.getElementById("bq-c-yes").addEventListener("click",function(){put("granted");hide();load()});
+document.getElementById("bq-c-no").addEventListener("click",function(){put("denied");hide();clearCookies()});
+document.addEventListener("click",function(ev){var t=ev.target&&ev.target.closest?ev.target.closest("[data-bq-consent-open]"):null;if(t){ev.preventDefault();show();var b=document.getElementById("bq-c-yes");if(b)b.focus()}});
+var v=get();if(v==="granted")load();else if(v!=="denied")show()})();</script><script>(function(){var A="ABCDEFGHJKMNPQRSTUVWXYZ23456789";function ref(p){var d=new Date(),z=function(n){return(n<10?"0":"")+n},t="";var r=[0,0,0,0];try{r=crypto.getRandomValues(new Uint8Array(4))}catch(e){r=r.map(function(){return Math.floor(Math.random()*256)})}for(var i=0;i<4;i++)t+=A.charAt(r[i]%A.length);return p+"-"+d.getFullYear()+z(d.getMonth()+1)+z(d.getDate())+"-"+t}window.bqRef=ref;document.addEventListener("click",function(ev){var a=ev.target&&ev.target.closest?ev.target.closest('a[href^="mailto:info@bayqa.work?"]'):null;if(!a)return;var u=a.getAttribute("href"),m=u.match(/([?&])subject=([^&]*)/);if(!m)return;var s;try{s=decodeURIComponent(m[2])}catch(e){return}if(/\[[A-Z]{3}-\d{8}-[A-Z0-9]{4}\]/.test(s))return;var p=/review/i.test(s)?"REV":/panel/i.test(s)?"PAN":"DEM";ev.preventDefault();var ns=m[1]+"subject="+encodeURIComponent(s+" ["+ref(p)+"]");location.href=u.replace(m[0],function(){return ns})},true)})();</script></body>
 </html>
